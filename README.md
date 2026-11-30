@@ -19,11 +19,13 @@ brew install mempig
 
 ## Releasing a new mempig version
 
-1. Tag and publish the release in `ericwb/mempig` (e.g. `v0.1.1`).
+1. Tag and publish the release in `ericwb/mempig` (e.g. `v0.1.2`). There is no need to edit
+   `Cargo.toml`: the version comes from the tag, and the formula writes it into
+   `Cargo.toml` before building.
 2. Update `url` and `sha256` in `Formula/mempig.rb`:
 
    ```sh
-   curl -sL https://github.com/ericwb/mempig/archive/refs/tags/v0.1.1.tar.gz | shasum -a 256
+   curl -sL https://github.com/ericwb/mempig/archive/refs/tags/v0.1.2.tar.gz | shasum -a 256
    ```
 
    or let Homebrew do it: `brew bump-formula-pr --url <tarball-url> ericwb/tap/mempig`

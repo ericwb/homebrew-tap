@@ -1,0 +1,21 @@
+name: Test formulae
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+
+      - run: brew audit --strict --online ericwb/tap/mempig
+      - run: brew install --build-from-source ericwb/tap/mempig
+      - run: brew test ericwb/tap/mempig

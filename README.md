@@ -4,20 +4,24 @@ Homebrew formulae for my projects.
 
 ```sh
 brew install ericwb/tap/mempig
+brew install ericwb/tap/diskpig
 ```
 
 or
 
 ```sh
 brew tap ericwb/tap
-brew install mempig
+brew install mempig diskpig
 ```
 
 | Formula | Description |
 |---------|-------------|
 | [mempig](https://github.com/ericwb/mempig) | Show memory usage and the processes hogging it |
+| [diskpig](https://github.com/ericwb/diskpig) | Show disk usage and the files hogging it |
 
-## Releasing a new mempig version
+## Releasing a new version
+
+The steps are the same for every formula; mempig is the example.
 
 1. Tag and publish the release in `ericwb/mempig` (e.g. `v0.1.2`). There is no need to edit
    `Cargo.toml`: the version comes from the tag, and the formula writes it into

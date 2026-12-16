@@ -8,14 +8,16 @@ on:
 
 jobs:
   test:
+    name: ${{ matrix.formula }} (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest]
+        formula: [mempig, diskpig]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: Homebrew/actions/setup-homebrew@main
 
-      - run: brew audit --strict --online ericwb/tap/mempig
-      - run: brew install --build-from-source ericwb/tap/mempig
-      - run: brew test ericwb/tap/mempig
+      - run: brew audit --strict --online ericwb/tap/${{ matrix.formula }}
+      - run: brew install --build-from-source ericwb/tap/${{ matrix.formula }}
+      - run: brew test ericwb/tap/${{ matrix.formula }}

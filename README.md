@@ -24,7 +24,7 @@ brew install mempig diskpig cpupig
 
 | Cask | Description |
 |------|-------------|
-| [pigsty](https://github.com/ericwb/pigsty) | mempig and diskpig as a native macOS app |
+| [pigsty](https://github.com/ericwb/pigsty) | cpupig, mempig and diskpig as a native macOS app |
 
 ## Releasing a new version
 

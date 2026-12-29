@@ -1,13 +1,13 @@
 cask "pigsty" do
   arch arm: "apple-silicon", intel: "intel"
 
-  version "0.1.1"
-  sha256 arm:   "2f7b8a29954db28b6685ee66547ea1a4c36833f58f1e7b606e600c2643748d82",
-         intel: "c69ff67e3af860ff9146b2446ee4500614d042dbe69abdc888ca87f8dee844a4"
+  version "0.2.0"
+  sha256 arm:   "d480017da9b3e929bd1e94e8206f87d17236017ec70c191eb6d746baa7fa45dd",
+         intel: "1d559c1a940fe8816cc19a09f5e836c2de722c96e052941a85ad39b70937659e"
 
   url "https://github.com/ericwb/pigsty/releases/download/v#{version}/Pigsty-#{version}-#{arch}.dmg"
   name "Pigsty"
-  desc "Shows which processes and files are hogging your memory and disk"
+  desc "Shows which processes and files are hogging your CPU, memory and disk"
   homepage "https://github.com/ericwb/pigsty"
 
   depends_on macos: :sequoia

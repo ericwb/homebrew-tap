@@ -1,10 +1,11 @@
 # ericwb/homebrew-tap
 
-Homebrew formulae for my projects.
+Homebrew formulae and casks for my projects.
 
 ```sh
 brew install ericwb/tap/mempig
 brew install ericwb/tap/diskpig
+brew install --cask ericwb/tap/pigsty   # macOS app
 ```
 
 or
@@ -19,7 +20,14 @@ brew install mempig diskpig
 | [mempig](https://github.com/ericwb/mempig) | Show memory usage and the processes hogging it |
 | [diskpig](https://github.com/ericwb/diskpig) | Show disk usage and the files hogging it |
 
+| Cask | Description |
+|------|-------------|
+| [pigsty](https://github.com/ericwb/pigsty) | mempig and diskpig as a native macOS app |
+
 ## Releasing a new version
+
+For the pigsty cask, publish the release, then update `version` and both `sha256` values in
+`Casks/pigsty.rb` from the `.sha256` files attached to it.
 
 The steps are the same for every formula; mempig is the example.
 

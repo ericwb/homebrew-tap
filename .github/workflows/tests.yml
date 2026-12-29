@@ -1,4 +1,4 @@
-name: Test formulae
+name: Test formulae and casks
 
 on:
   push:
@@ -21,3 +21,15 @@ jobs:
       - run: brew audit --strict --online ericwb/tap/${{ matrix.formula }}
       - run: brew install --build-from-source ericwb/tap/${{ matrix.formula }}
       - run: brew test ericwb/tap/${{ matrix.formula }}
+
+  cask:
+    name: pigsty (macos-latest)
+    runs-on: macos-latest
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+
+      # No signing check: the app isn't notarized.
+      - run: brew audit --cask --strict --online --except=signing ericwb/tap/pigsty
+      - run: brew install --cask ericwb/tap/pigsty
+      - run: codesign --verify --deep --strict /Applications/Pigsty.app
+      - run: brew uninstall --cask ericwb/tap/pigsty

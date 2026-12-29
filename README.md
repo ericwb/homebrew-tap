@@ -28,8 +28,8 @@ brew install mempig diskpig cpupig
 
 ## Releasing a new version
 
-For the pigsty cask, publish the release, then update `version` and both `sha256` values in
-`Casks/pigsty.rb` from the `.sha256` files attached to it.
+The pigsty cask updates itself: within about an hour of a release, a workflow here points it at the
+new version. To do it straight away, run `gh workflow run update-pigsty.yml -R ericwb/homebrew-tap`.
 
 The steps are the same for every formula; mempig is the example.
 

@@ -1,0 +1,32 @@
+name: Update pigsty
+
+# Checks for a new Pigsty release every hour and updates the cask. To update
+# straight after a release, run it by hand: gh workflow run update-pigsty.yml
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency: update-pigsty
+
+permissions:
+  contents: write
+  actions: write # to start the tests: pushes made with this token don't
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: scripts/update-pigsty.sh
+      - name: Commit and test
+        run: |
+          git diff --quiet && exit 0
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/pigsty.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "pigsty $version"
+          git push
+          gh workflow run tests.yml --ref "$GITHUB_REF_NAME"

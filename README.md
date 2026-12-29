@@ -5,6 +5,7 @@ Homebrew formulae and casks for my projects.
 ```sh
 brew install ericwb/tap/mempig
 brew install ericwb/tap/diskpig
+brew install ericwb/tap/cpupig
 brew install --cask ericwb/tap/pigsty   # macOS app
 ```
 
@@ -12,13 +13,14 @@ or
 
 ```sh
 brew tap ericwb/tap
-brew install mempig diskpig
+brew install mempig diskpig cpupig
 ```
 
 | Formula | Description |
 |---------|-------------|
 | [mempig](https://github.com/ericwb/mempig) | Show memory usage and the processes hogging it |
 | [diskpig](https://github.com/ericwb/diskpig) | Show disk usage and the files hogging it |
+| [cpupig](https://github.com/ericwb/cpupig) | Show CPU usage and the processes hogging it |
 
 | Cask | Description |
 |------|-------------|

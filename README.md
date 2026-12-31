@@ -6,6 +6,7 @@ Homebrew formulae and casks for my projects.
 brew install ericwb/tap/mempig
 brew install ericwb/tap/diskpig
 brew install ericwb/tap/cpupig
+brew install ericwb/tap/ldap-server
 brew install --cask ericwb/tap/pigsty   # macOS app
 brew install --cask ericwb/tap/almanac  # macOS app
 ```
@@ -14,7 +15,7 @@ or
 
 ```sh
 brew tap ericwb/tap
-brew install mempig diskpig cpupig
+brew install mempig diskpig cpupig ldap-server
 ```
 
 | Formula | Description |
@@ -22,6 +23,7 @@ brew install mempig diskpig cpupig
 | [mempig](https://github.com/ericwb/mempig) | Show memory usage and the processes hogging it |
 | [diskpig](https://github.com/ericwb/diskpig) | Show disk usage and the files hogging it |
 | [cpupig](https://github.com/ericwb/cpupig) | Show CPU usage and the processes hogging it |
+| [ldap-server](https://github.com/ericwb/ldap-server) | Directory server with certificate and SSH-key auth and change notifications |
 
 | Cask | Description |
 |------|-------------|

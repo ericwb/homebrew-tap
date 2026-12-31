@@ -23,13 +23,21 @@ jobs:
       - run: brew test ericwb/tap/${{ matrix.formula }}
 
   cask:
-    name: pigsty (macos-latest)
+    name: ${{ matrix.cask }} (macos-latest)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cask: pigsty
+            app: Pigsty
+          - cask: almanac
+            app: Almanac
     runs-on: macos-latest
     steps:
       - uses: Homebrew/actions/setup-homebrew@main
 
-      # No signing check: the app isn't notarized.
-      - run: brew audit --cask --strict --online --except=signing ericwb/tap/pigsty
-      - run: brew install --cask ericwb/tap/pigsty
-      - run: codesign --verify --deep --strict /Applications/Pigsty.app
-      - run: brew uninstall --cask ericwb/tap/pigsty
+      # No signing check: the apps aren't notarized.
+      - run: brew audit --cask --strict --online --except=signing ericwb/tap/${{ matrix.cask }}
+      - run: brew install --cask ericwb/tap/${{ matrix.cask }}
+      - run: codesign --verify --deep --strict "/Applications/${{ matrix.app }}.app"
+      - run: brew uninstall --cask ericwb/tap/${{ matrix.cask }}

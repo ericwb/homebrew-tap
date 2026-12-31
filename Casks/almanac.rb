@@ -1,9 +1,9 @@
 cask "almanac" do
   arch arm: "apple-silicon", intel: "intel"
 
-  version "0.2.0"
-  sha256 arm:   "5609b587cd4013099b175c14b08f7b3f122b4fae44ed9c6c93a954df66cbf0d2",
-         intel: "35bd583d0298a9a32f41fbaa7f3edbb4f00fc904a4f20c6b1444510febbe273b"
+  version "0.2.1"
+  sha256 arm:   "195e5bf4cc7551264201acd7b4f7bfd14549d2c1859a5a50edf94df80d927dd7",
+         intel: "5c984163b13037a4302be6f66bedbc9863a0a1dc2c30b4ff7054fc0143dd3f74"
 
   url "https://github.com/ericwb/almanac/releases/download/v#{version}/Almanac-#{version}-#{arch}.dmg"
   name "Almanac"

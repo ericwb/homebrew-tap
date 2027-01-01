@@ -1,0 +1,32 @@
+name: Update kiln
+
+# Checks for a new Kiln release every hour and updates the cask. To update
+# straight after a release, run it by hand: gh workflow run update-kiln.yml
+on:
+  schedule:
+    - cron: "32 * * * *"
+  workflow_dispatch:
+
+concurrency: update-kiln
+
+permissions:
+  contents: write
+  actions: write # to start the tests: pushes made with this token don't
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: scripts/update-kiln.sh
+      - name: Commit and test
+        run: |
+          git diff --quiet && exit 0
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/kiln.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "kiln $version"
+          git push
+          gh workflow run tests.yml --ref "$GITHUB_REF_NAME"

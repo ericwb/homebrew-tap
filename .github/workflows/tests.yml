@@ -32,6 +32,8 @@ jobs:
             app: Pigsty
           - cask: almanac
             app: Almanac
+          - cask: kiln
+            app: Kiln
     runs-on: macos-latest
     steps:
       - uses: Homebrew/actions/setup-homebrew@main

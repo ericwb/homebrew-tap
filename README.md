@@ -9,6 +9,7 @@ brew install ericwb/tap/cpupig
 brew install ericwb/tap/ldap-server
 brew install --cask ericwb/tap/pigsty   # macOS app
 brew install --cask ericwb/tap/almanac  # macOS app
+brew install --cask ericwb/tap/kiln     # macOS app
 ```
 
 or
@@ -29,12 +30,13 @@ brew install mempig diskpig cpupig ldap-server
 |------|-------------|
 | [pigsty](https://github.com/ericwb/pigsty) | cpupig, mempig and diskpig as a native macOS app |
 | [almanac](https://github.com/ericwb/almanac) | macOS calendar that shows the weather on every day |
+| [kiln](https://github.com/ericwb/kiln) | Fast, native macOS text editor in the style of Sublime Text |
 
 ## Releasing a new version
 
-The casks update themselves: within about an hour of a pigsty or almanac release, a workflow here
+The casks update themselves: within about an hour of a pigsty, almanac or kiln release, a workflow here
 points its cask at the new version. To do it straight away, run
-`gh workflow run update-pigsty.yml -R ericwb/homebrew-tap` (or `update-almanac.yml`).
+`gh workflow run update-pigsty.yml -R ericwb/homebrew-tap` (or `update-almanac.yml`, `update-kiln.yml`).
 
 The steps are the same for every formula; mempig is the example.
 

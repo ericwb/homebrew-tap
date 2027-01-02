@@ -1,9 +1,9 @@
 cask "pigsty" do
   arch arm: "apple-silicon", intel: "intel"
 
-  version "0.3.0"
-  sha256 arm:   "27565b25cb9ba92093a0a8faf8393b6f58c45fde45c6b311301b3bd79b42d854",
-         intel: "d0d6bb688c8a4691ea79ff1c23d33f98b55940ca0cd5f3f0a765a28bc36ee51b"
+  version "0.3.1"
+  sha256 arm:   "5f5ea2e29741987ae0417b2df90b3fa0a54d8bc78a69423750417daae5453078",
+         intel: "cc4c4850141c22ca824a58af9878b86a498905d92fb007adde717d8fa84e799d"
 
   url "https://github.com/ericwb/pigsty/releases/download/v#{version}/Pigsty-#{version}-#{arch}.dmg"
   name "Pigsty"
